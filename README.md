@@ -3,9 +3,14 @@
 [![Conda Version](https://img.shields.io/conda/vn/MOMA-AUH/skua?style=for-the-badge&cacheSeconds=300)](https://anaconda.org/MOMA-AUH/skua) [![Conda Downloads](https://img.shields.io/conda/dn/MOMA-AUH/skua?style=for-the-badge&cacheSeconds=300)](https://anaconda.org/MOMA-AUH/skua)
 
 Skua annotates candidate somatic variants with read evidence and an artifact
-probability using the [shearwater](https://doi.org/10.1093/bioinformatics/btt750)
-statistical model. It compares a case sample against a panel of normals (PON),
-which can be collected once and reused across cases.
+probability using a modified version of the Shearwater model introduced by
+[Gerstung et al. (2014)](https://doi.org/10.1093/bioinformatics/btt750).
+The modification follows the approach described by
+[Frydendahl et al. (2024)](https://www.mdpi.com/1422-0067/25/8/4252).
+For each candidate variant, Skua counts usable reads that support the candidate
+alternate allele (ALT) and all other usable reads (non-ALT), separately on the
+forward and reverse strands. It compares these counts against a reusable panel
+of normals (PON).
 
 The supported workflow is paired-end targeted DNA mapped with `bwa mem`.
 Skua handles biallelic SNVs, MNVs, and simple left-anchored insertions and
